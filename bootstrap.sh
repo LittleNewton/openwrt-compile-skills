@@ -36,7 +36,9 @@ echo "OpenWrt root: ${OPENWRT}"
 echo
 
 # Each entry is "store-source:repo-destination"
+# .claude/skills/ is where Claude Code loads skills; skills/ at root is for Codex/other agents.
 LINKS=(
+  "${STORE}/skills:${OPENWRT}/.claude/skills"
   "${STORE}/skills:${OPENWRT}/skills"
   "${STORE}/index.md:${OPENWRT}/CLAUDE.md"
   "${STORE}/index.md:${OPENWRT}/AGENTS.md"
@@ -44,6 +46,8 @@ LINKS=(
 
 do_link() {
   local target="$1" dst="$2"
+
+  mkdir -p "$(dirname "${dst}")"
 
   if [[ -L "${dst}" ]]; then
     rm "${dst}"
