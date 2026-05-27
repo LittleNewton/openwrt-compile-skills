@@ -1,0 +1,4 @@
+interface:
+  display_name: "OpenWrt Feed Package Sync"
+  short_description: "Audit feeds, local packages, and config drift"
+  default_prompt: "Audit OpenWrt feeds, local packages, and config consistency before building."

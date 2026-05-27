@@ -1,0 +1,4 @@
+interface:
+  display_name: "OpenWrt Build Runner"
+  short_description: "Run and diagnose OpenWrt builds"
+  default_prompt: "Run a robust OpenWrt build and diagnose failures quickly."

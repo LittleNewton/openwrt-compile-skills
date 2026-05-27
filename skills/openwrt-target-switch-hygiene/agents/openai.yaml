@@ -1,0 +1,4 @@
+interface:
+  display_name: "OpenWrt Target Switch Hygiene"
+  short_description: "Clean stale artifacts after target switches"
+  default_prompt: "Switch OpenWrt targets safely while preserving reusable caches."
