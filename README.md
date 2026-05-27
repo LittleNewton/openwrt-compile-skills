@@ -5,32 +5,47 @@ Agent-neutral skill store for an OpenWrt build environment. Symlinked into the O
 ## Structure
 
 ```
+skills/             agent-neutral skill definitions (the canonical content)
+  openwrt-build-runner/
+  openwrt-feed-package-sync/
+  openwrt-target-switch-hygiene/
 claude/
-  CLAUDE.md           index for Claude Code (symlinked from openwrt/CLAUDE.md)
-  skills/             skill definitions (symlinked from openwrt/skills/)
-    openwrt-build-runner/
-    openwrt-feed-package-sync/
-    openwrt-target-switch-hygiene/
+  CLAUDE.md         thin index for Claude Code
 agents/
-  AGENTS.md           index for Codex/OpenAI agents (symlinked from openwrt/AGENTS.md)
-bootstrap.sh          create symlinks in the openwrt repository
+  AGENTS.md         thin index for Codex / OpenAI agents
+bootstrap.sh        create or remove symlinks in the openwrt repository
 ```
 
-`claude/` contains everything Claude Code reads: its index file and the skills it loads on demand.
-`agents/` contains everything Codex reads: its index file (skills are read directly from `claude/skills/`).
+`skills/` belongs to neither agent ecosystem — it is shared content.
+`claude/` and `agents/` contain only the thin agent-specific entry points.
+Bootstrap wires them together at install time.
 
 ## Bootstrap
 
 ```bash
 cd /path/to/openwrt-skills
+
+# Create symlinks (prompts before overwriting non-symlinks)
 ./bootstrap.sh /path/to/openwrt
+
+# Remove symlinks created by bootstrap (safe: only removes exact matches)
+./bootstrap.sh --clean /path/to/openwrt
 ```
 
-Defaults to the sibling `../openwrt` directory if no argument is given. Requires an interactive TTY for the overwrite prompt.
+Defaults to the sibling `../openwrt` directory if no path is given.
+Requires an interactive TTY when `--clean` is not used (overwrite prompt).
+
+## Symlinks created
+
+| Repo path | Points to |
+|---|---|
+| `openwrt/skills` | `openwrt-skills/skills/` |
+| `openwrt/CLAUDE.md` | `openwrt-skills/claude/CLAUDE.md` |
+| `openwrt/AGENTS.md` | `openwrt-skills/agents/AGENTS.md` |
 
 ## Design principles
 
-- **Agent-neutral skills**: no Claude Code or Codex specific language inside `claude/skills/`
-- **Symmetric thin wrappers**: `CLAUDE.md` and `AGENTS.md` are identical in role — both are one-table indices that let the agent locate the right skill
-- **Single source of truth**: edit once in `claude/skills/`; both agent contexts pick up the change via the shared symlink
+- **Agent-neutral skills**: `skills/` has no Claude Code or Codex specific language
+- **Symmetric thin wrappers**: `CLAUDE.md` and `AGENTS.md` are identical in role — one-table indices that let each agent locate the right skill
+- **Safe clean**: `--clean` only removes symlinks that point exactly into this store; real files and foreign symlinks are never touched
 - **Separate git history**: skill content evolves independently from OpenWrt source code
