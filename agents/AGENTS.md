@@ -1,55 +1,9 @@
-# OpenWrt Build Skills
+# OpenWrt Build
 
-Run all skill scripts from the repository root.
+Skills in `skills/` handle all operational detail. Read the relevant `SKILL.md` before acting.
 
-## openwrt-build-runner
-
-Compile firmware or rebuild a single package. Automatically retries with verbose output on failure.
-
-For full firmware builds, always run pre-build cleanup first:
-
-```bash
-skills/openwrt-target-switch-hygiene/scripts/target_switch.py --apply && \
-  skills/openwrt-build-runner/scripts/run_build.sh
-```
-
-Single package (no cleanup needed):
-
-```bash
-skills/openwrt-build-runner/scripts/run_build.sh \
-  package/chinadns-ng/clean package/chinadns-ng/compile
-
-skills/openwrt-build-runner/scripts/run_build.sh \
-  --log-file tmp/openclash.log package/OpenClash/luci-app-openclash/compile
-```
-
-Log is written to `compile.log` by default. Diagnose failures by reading the fallback `-j1 V=s` phase in the log. See `skills/openwrt-build-runner/references/troubleshooting.md`.
-
-## openwrt-feed-package-sync
-
-Audit feed pins, local packages, and dependency drift before building.
-
-```bash
-skills/openwrt-feed-package-sync/scripts/audit_sync.py
-skills/openwrt-feed-package-sync/scripts/audit_sync.py --strict
-```
-
-See `skills/openwrt-feed-package-sync/references/audit-checklist.md` for repo-specific packages.
-
-## openwrt-target-switch-hygiene
-
-Clean stale build artifacts before switching targets or starting a full firmware build.
-
-```bash
-# Preview (dry run — no changes)
-skills/openwrt-target-switch-hygiene/scripts/target_switch.py
-
-# Apply minimal cleanup (always safe)
-skills/openwrt-target-switch-hygiene/scripts/target_switch.py --apply
-
-# Drop old-arch trees (disk reclamation — confirm with user first)
-skills/openwrt-target-switch-hygiene/scripts/target_switch.py \
-  --mode full --old-arch aarch64_cortex-a53 --apply
-```
-
-See `skills/openwrt-target-switch-hygiene/references/workflow.md` for cleanup rationale.
+| Skill | Use when |
+|---|---|
+| `openwrt-build-runner` | 编译固件或单个包 / build firmware or a package |
+| `openwrt-feed-package-sync` | 同步 feed、检查依赖 / sync feeds, audit dependencies |
+| `openwrt-target-switch-hygiene` | 切换目标架构、清理旧构建 / switch target, pre-build cleanup |

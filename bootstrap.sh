@@ -35,7 +35,7 @@ echo
 [[ -f "${OPENWRT}/Makefile" && -f "${OPENWRT}/rules.mk" ]] || \
   die "${OPENWRT} does not look like an OpenWrt repository root"
 
-link "${STORE}/skills"              "${OPENWRT}/skills"
+link "${STORE}/claude/skills"        "${OPENWRT}/skills"
 link "${STORE}/claude/CLAUDE.md"    "${OPENWRT}/CLAUDE.md"
 link "${STORE}/agents/AGENTS.md"    "${OPENWRT}/AGENTS.md"
 
