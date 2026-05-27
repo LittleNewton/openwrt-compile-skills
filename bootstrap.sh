@@ -38,8 +38,8 @@ echo
 # Each entry is "store-source:repo-destination"
 LINKS=(
   "${STORE}/skills:${OPENWRT}/skills"
-  "${STORE}/claude/CLAUDE.md:${OPENWRT}/CLAUDE.md"
-  "${STORE}/agents/AGENTS.md:${OPENWRT}/AGENTS.md"
+  "${STORE}/index.md:${OPENWRT}/CLAUDE.md"
+  "${STORE}/index.md:${OPENWRT}/AGENTS.md"
 )
 
 do_link() {
