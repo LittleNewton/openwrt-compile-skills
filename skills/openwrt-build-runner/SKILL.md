@@ -41,6 +41,7 @@ skills/openwrt-build-runner/scripts/run_build.sh \
 
 ## Triage Rules
 
+- For the convenience of future debugging, please write the log to a file in `tmp/` and show the filename in the output. Avoid dumping the full log to the console. So, the user can manually open the log file in an editor and search for the error pattern without scrolling through irrelevant lines.
 - Prefer the first `error:` or `***` line emitted during the fallback `-j1 V=s` phase.
 - Distinguish source download failures, toolchain failures, package compile failures, and image assembly failures before proposing a fix.
 - If the failure involves custom feeds or local packages, use `openwrt-feed-package-sync` before modifying package selections.
