@@ -1,6 +1,6 @@
 # OpenWrt Build
 
-Skills in `skills/` handle all operational detail. Invoke them by name.
+Invoke a skill by name to handle the relevant task.
 
 | Skill | Use when |
 |---|---|
